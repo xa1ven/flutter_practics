@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#F4D03F"/>
+  <rect x="22" y="22" width="556" height="356" rx="24" fill="none" stroke="#333333" stroke-width="4"/>
+  <text x="300" y="76" font-family="Arial, sans-serif" font-size="26" fill="#333333" text-anchor="middle">.svg</text>
+  <text x="300" y="215" font-family="Arial, sans-serif" font-size="110" font-weight="bold" fill="#333333" text-anchor="middle">SVG</text>
+  <text x="300" y="292" font-family="Arial, sans-serif" font-size="30" fill="#333333" text-anchor="middle">Вектор, масштабируемость</text>
+</svg>
