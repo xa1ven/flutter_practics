@@ -15,11 +15,10 @@ import 'package:flutter_application_1/pages/profile_page.dart';
 import 'package:flutter_application_1/pages/register_page.dart';
 import 'package:flutter_application_1/routes.dart';
 
-// Поле ввода по тексту подсказки (hintText)
+// Поле ввода по тексту подсказки
 Finder field(String hint) => find.widgetWithText(TextFormField, hint);
 
 // Приложение с маршрутами из main.dart, но с другим стартовым экраном
-// (вместо заставки пустой экран, чтобы не ждать 4 секунды в каждом тесте)
 Widget app(String initialRoute) => MaterialApp(
       initialRoute: initialRoute,
       routes: {
@@ -116,7 +115,7 @@ void main() {
 
     expect(find.text('Форматы изображений'), findsOneWidget);
 
-    // Горизонтальный список картинок со скругленными углами
+    // Горизонтальный список
     final horizontalList = find.byWidgetPredicate(
       (w) => w is ListView && w.scrollDirection == Axis.horizontal,
     );
@@ -126,7 +125,7 @@ void main() {
       findsWidgets,
     );
 
-    // Узкий экран - карточки в один столбец (ListView), без сетки
+    // Узкий экран
     expect(find.byType(GridView), findsNothing);
     expect(find.byType(Card), findsNWidgets(6));
 
@@ -139,7 +138,7 @@ void main() {
     expect(find.text('PNG'), findsOneWidget); // заголовок AppBar
     expect(find.textContaining('альфа-канал'), findsOneWidget);
 
-    // стрелка "назад" в AppBar возвращает на основной экран
+    // стрелка назад в AppBar возвращает на основной экран
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.byType(DetailPage), findsNothing);
@@ -185,7 +184,7 @@ void main() {
     expect(find.textContaining('корректный email'), findsOneWidget);
     expect(find.textContaining('хотя бы один символ'), findsOneWidget);
 
-    // Корректные данные - переход на основной экран с заменой
+    // Корректные данные (переход на основной экран с заменой)
     await tester.enterText(field('Email'), 'ivan@mail.ru');
     await tester.enterText(field('Пароль'), 'abc_123');
     await tester.tap(find.text('Войти'));
@@ -233,12 +232,12 @@ void main() {
     await tester.pump();
     expect(hasFocus('Пароль'), isTrue);
 
-    // кнопка-глаз пропускается, фокус уходит сразу в "Повторите пароль"
+    // кнопка-глаз скипается
     await tester.testTextInput.receiveAction(TextInputAction.next);
     await tester.pump();
     expect(hasFocus('Повторите пароль'), isTrue);
 
-    // "Готово" в последнем поле отправляет форму (поля пустые - ошибки)
+    // Кнопка готово в последнем поле отправляет форму (поля пустые - ошибки)
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pump();
     expect(find.text('Поле не может быть пустым'), findsNWidgets(4));
@@ -293,7 +292,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.person_outline).last);
     await tester.pumpAndSettle();
     expect(find.byType(ProfilePage), findsOneWidget);
-    // профиль открыт поверх основного экрана, назад - возврат на него
+    // профиль открыт поверх основного экрана (если назад, то возврат на него)
     final navigator = tester.state<NavigatorState>(find.byType(Navigator));
     expect(navigator.canPop(), isTrue);
     expect(find.text('test123@mail.ru'), findsOneWidget);
