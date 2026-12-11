@@ -92,6 +92,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return TextFormField(
       controller: widget.controller,
       obscureText: _isPassword && _hidePassword,
@@ -105,12 +106,12 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           widget.onSubmitted?.call();
         }
       },
-      style: const TextStyle(color: Colors.black, fontSize: 15),
+      style: TextStyle(color: colorScheme.onSurface, fontSize: 15),
       decoration: InputDecoration(
         hintText: widget.hintText,
         hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
         prefixIcon: _prefixIcon,
-        prefixIconColor: Colors.black,
+        prefixIconColor: colorScheme.onSurface,
         suffixIcon: _isPassword
             ? ExcludeFocus(
                 child: IconButton(
@@ -128,8 +129,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
             : null,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         errorMaxLines: 2,
-        enabledBorder: _border(Colors.black),
-        focusedBorder: _border(Colors.black),
+        enabledBorder: _border(colorScheme.outline),
+        focusedBorder: _border(colorScheme.primary),
         errorBorder: _border(Colors.red),
         focusedErrorBorder: _border(Colors.red),
       ),

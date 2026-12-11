@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/text_field.dart';
 
@@ -55,13 +56,18 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: const Text('Регистрация'),
+        actions: const [
+          ThemeToggleAction(),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 56, 24, 24),
+                padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
                 child: Form(
                   key: _formKey,
                   child: Column(

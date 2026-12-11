@@ -5,7 +5,7 @@ import 'package:path_provider/path_provider.dart';
 
 part 'format_database.g.dart';
 
-/// Таблица форматов изображений
+// Таблица форматов изображений
 @DataClassName('ImageFormatRow')
 class ImageFormats extends Table {
   IntColumn get id => integer().autoIncrement()();
@@ -16,19 +16,16 @@ class ImageFormats extends Table {
   TextColumn get asset => text()();
 }
 
-/// Локальная бд
+// Локальная бд
 @lazySingleton
 @DriftDatabase(tables: [ImageFormats])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
-  /// Конструктор для тестов
-  AppDatabase.forTesting(super.e);
-
   @override
   int get schemaVersion => 1;
 
-  /// Миграция и начальное заполнение таблицы
+  // Миграция и начальное заполнение таблицы
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async {
@@ -114,7 +111,7 @@ class AppDatabase extends _$AppDatabase {
       );
 }
 
-/// Соединение с локальной бд
+// Соединение с локальной бд
 QueryExecutor _openConnection() {
   return driftDatabase(
     name: 'formats_drift',

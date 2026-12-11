@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/text_field.dart';
 
@@ -44,14 +45,20 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final onSurface = Theme.of(context).colorScheme.onSurface;
     return Scaffold(
-      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: const Text('Вход'),
+        actions: const [
+          ThemeToggleAction(),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(24, 72, 24, 24),
+                padding: const EdgeInsets.fromLTRB(24, 40, 24, 24),
                 child: Form(
                   key: _formKey,
                   child: Column(
@@ -82,7 +89,7 @@ class _LoginPageState extends State<LoginPage> {
                         child: TextButton(
                           onPressed: _forgotPassword,
                           style: TextButton.styleFrom(
-                            foregroundColor: Colors.black,
+                            foregroundColor: onSurface,
                           ),
                           child: const Text(
                             'Забыли пароль?',

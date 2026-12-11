@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../models/image_format.dart';
+import '../theme/theme_toggle_action.dart';
 import '../widgets/app_navigation_bar.dart';
 
 class DetailPage extends StatelessWidget {
@@ -14,8 +15,9 @@ class DetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(format.name.toUpperCase()),
-        centerTitle: true,
-        backgroundColor: Colors.lightGreenAccent,
+        actions: const [
+          ThemeToggleAction(),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),

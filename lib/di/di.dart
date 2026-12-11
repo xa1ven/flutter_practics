@@ -5,6 +5,6 @@ import 'di.config.dart';
 
 final getIt = GetIt.instance;
 
-/// Регистрация всех зависимостей
+// Регистрация всех зависимостей
 @InjectableInit()
 void setupDI() => getIt.init();

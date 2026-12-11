@@ -11,14 +11,14 @@ class FormatsRepository {
 
   FormatsRepository(this._db);
 
-  /// Получить все форматы из локальной бд
+  // Получить все форматы из локальной бд
   Future<List<ImageFormat>> fetchFormats() async {
     final List<db.ImageFormatRow> rows =
         await _db.select(_db.imageFormats).get();
     return rows.map(_mapRowToModel).toList();
   }
 
-  /// Получить формат по id
+  // Получить формат по id
   Future<ImageFormat?> getFormatById(int id) async {
     final row = await (_db.select(_db.imageFormats)
           ..where((t) => t.id.equals(id)))
@@ -26,7 +26,7 @@ class FormatsRepository {
     return row == null ? null : _mapRowToModel(row);
   }
 
-  /// Добавить новый формат
+  // Добавить новый формат
   Future<int> insertFormat({
     required String name,
     required String description,
@@ -45,7 +45,7 @@ class FormatsRepository {
         );
   }
 
-  /// Обновить существующий формат по id
+  // Обновить существующий формат по id
   Future<int> updateFormat({
     required int id,
     String? name,
@@ -66,7 +66,7 @@ class FormatsRepository {
     );
   }
 
-  /// Удалить формат по id
+  // Удалить формат по id
   Future<int> deleteFormat(int id) {
     return (_db.delete(_db.imageFormats)..where((t) => t.id.equals(id))).go();
   }
